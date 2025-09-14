@@ -1,11 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
-import { NativeStackParamList } from '../App';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 
-type HomeProps = NativeStackScreenProps<NativeStackParamList>;
-
-export default function FAQ({ navigation }: HomeProps) {
+export default function FAQ() {
   return (
     <ScrollView
       contentContainerStyle={styles.contentContainer}
@@ -32,15 +28,6 @@ export default function FAQ({ navigation }: HomeProps) {
           Right now, no. Quick Thoughts is meant to capture ideas in the moment — no editing, just posting.
         </Text>
       </View>
-      
-
-      <Pressable
-        accessibilityRole="button"
-        style={styles.button}
-        onPress={() => navigation.navigate('Thoughts')}
-      >
-        <Text style={styles.buttonText}>View Thoughts</Text>
-      </Pressable>
     </ScrollView>
   );
 }

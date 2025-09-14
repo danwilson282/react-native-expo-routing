@@ -1,19 +1,33 @@
 
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { NativeStackParamList } from '../App';
+import { BottomTabsParamList } from '../App';
+import { useNavigation } from '@react-navigation/native';
+import { thoughts } from '../data';
 
-type HomeProps = NativeStackScreenProps<NativeStackParamList>
-export default function Home({ navigation } : HomeProps) {
+
+
+type HomeProps = BottomTabNavigationProp<BottomTabsParamList, "Home">
+
+function randomIndex(size: number) {
+  return Math.floor(Math.random() * size)
+}
+export default function Home() {
+  const navigation = useNavigation<HomeProps>()
+  const randomThoughtId = thoughts[randomIndex(thoughts.length)].id
+
+  function onPressRandomThoughtHandler() {
+    navigation.navigate("ThoughtsNavigator", {screen: "Thought", params: {id: randomThoughtId}})
+  }
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Quick Thoughts</Text>
       <Text style={styles.description}>
         A place to post short, spontaneous thoughts whenever inspiration strikes.
       </Text>
-      <Pressable accessibilityRole="button" style={styles.button} onPress={() => navigation.navigate("FAQ")}>
-          <Text style={styles.buttonText}>FAQ</Text>
+      <Pressable accessibilityRole="button" style={styles.button} onPress={onPressRandomThoughtHandler}>
+        <Text style={styles.buttonText}>Random Thought</Text>
       </Pressable>
     </View>
   );
@@ -43,6 +57,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
+    marginBottom: 12,
+
   },
   buttonPressed: {
     opacity: 0.7,

@@ -1,26 +1,23 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { thoughts } from '../data';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { StackParamList } from './ThoughtsNavigator';
 
-type Thought = {
-  id: string;
-  text: string;
-};
 
-const sampleThoughts: Thought[] = [
-  { id: '1', text: 'Today I learned about React Native hooks and how they simplify state management.' },
-  { id: '2', text: 'Just had the best coffee ever at the new café downtown!' },
-  { id: '3', text: 'Thinking about starting a mini-project on TypeScript and mobile apps.' },
-];
-
+type ThoughtsProps = NativeStackNavigationProp<StackParamList, "Thoughts">
 export default function Thoughts() {
+  const navigation = useNavigation<ThoughtsProps>()
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      {sampleThoughts.map(({ id, text }) => {
+      {thoughts.map(({ id, text }) => {
         const preview = text.split(' ').slice(0, 5).join(' ') + '...';
         return (
-          <View key={id} style={styles.thoughtBlock}>
+          <Pressable accessibilityRole="button" key={id} style={styles.thoughtBlock} onPress={() => navigation.navigate("Thought", { id: id})}>
             <Text style={styles.thoughtPreview}>{preview}</Text>
-          </View>
+          </Pressable>
         );
       })}
     </ScrollView>
@@ -40,5 +37,17 @@ const styles = StyleSheet.create({
   thoughtPreview: {
     fontSize: 16,
     color: '#333',
+  },
+    button: {
+    backgroundColor: '#007bff',
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    alignSelf: "center"
   },
 });

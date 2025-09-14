@@ -1,50 +1,27 @@
-import React from 'react';
+import { NavigationContainer, NavigatorScreenParams } from '@react-navigation/native';
 import Home from './components/Home';
 import FAQ from './components/FAQ';
-import Thoughts from './components/Thoughts';
-import { Text } from 'react-native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack'
-import { NavigationContainer } from "@react-navigation/native"
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { StackParamList, ThoughtsNavigator } from './components/ThoughtsNavigator';
 
-export type NativeStackParamList = {
+export type BottomTabsParamList = {
   Home: undefined,
   FAQ: undefined,
-  Thoughts: undefined
+  ThoughtsNavigator: NavigatorScreenParams<StackParamList>
 }
 
-const Stack = createNativeStackNavigator()
-
+const Tab = createBottomTabNavigator<BottomTabsParamList>()
 
 
 export default function App() {
   return (
-   <NavigationContainer>
-    <Stack.Navigator
-    initialRouteName="Home"
-    >
-    <Stack.Screen
-      name="Home"
-      component={Home}
-      options={{headerTitle: "Home"}}
-    >
-    
-    </Stack.Screen>
-    <Stack.Screen
-      name="FAQ"
-      component={FAQ}
-      options={{headerTitle: "Q & A"}}
-    >
-    
-    </Stack.Screen>
-    <Stack.Screen
-      name="Thoughts"
-      component={Thoughts}
-      options={{headerTitle: "My Thoughts"}}
-    >
-    
-    </Stack.Screen>
-    </Stack.Navigator>
-   </NavigationContainer>
+    <NavigationContainer>
+      <Tab.Navigator initialRouteName="Home" screenOptions={{headerShown: false}}>
+        <Tab.Screen name="Home" component={Home} options={{ tabBarLabel: "Home"}}/>
+        <Tab.Screen name="FAQ" component={FAQ} options={{ tabBarLabel: "Q & A"}}/>
+        <Tab.Screen name="ThoughtsNavigator" component={ThoughtsNavigator} options={{ tabBarLabel: "My Thoughts"}}/>
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
 
